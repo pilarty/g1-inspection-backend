@@ -308,6 +308,7 @@ def iniciar_relevamiento(d: IniciarIn):
         anterior = nube.relevamiento_actual
         if anterior is not None:
             nube.relevamiento_actual = None
+            repositorio_datos.guardar_room_layout(None)  # el plano era de la inspección anterior
             try:
                 _finalizar(anterior)
             except requests.RequestException:
@@ -344,6 +345,7 @@ def detener_relevamiento():
     trayectoria.enviar_pendientes()  # que no se pierdan los últimos puntos del camino
     rid = nube.relevamiento_actual
     nube.relevamiento_actual = None
+    repositorio_datos.guardar_room_layout(None)  # el plano era de esta inspección: la próxima no lo hereda
     if rid is not None and nube.sesion_activa():
         try:
             _finalizar(rid)
